@@ -20,10 +20,12 @@ SELECT
     e.title,
     e.category
 FROM events e
-LEFT JOIN bookings b ON e.id = b.event_id
-WHERE b.id IS NULL
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM bookings b
+    WHERE b.event_id = e.id
+)
 ORDER BY e.id ASC;
-
 
 -- Query 3: Available tech events
 SELECT
