@@ -1,4 +1,4 @@
-# EventHive — Event Management & Ticket Booking System
+# EventHive - Event Management & Ticket Booking System
 
 > **B8A3 PostgreSQL Database Assignment**
 
@@ -37,10 +37,10 @@ Stores information about event organizers and attendees.
 
 **Attributes:**
 
-- `id` — Primary Key.
-- `name` — User's full name (required).
-- `email` — Unique email address (required).
-- `role` — User role (organizer or attendee).
+- `id` - Primary Key.
+- `name` - User's full name (required).
+- `email` - Unique email address (required).
+- `role` - User role (organizer or attendee).
 
 ### 2. Events Table
 
@@ -48,15 +48,15 @@ Stores information about events, including schedules, locations, ticket prices, 
 
 **Attributes:**
 
-- `id` — Primary Key.
-- `title` — Event title (required).
-- `category` — Event category (required).
-- `date` — Event date and time (TIMESTAMPTZ).
-- `location` — Event location.
-- `total_seats` — Total event capacity (greater than zero).
-- `available_seats` — Remaining seats (between zero and total seats).
-- `price` — Ticket price (zero or more, two decimal places).
-- `organizer_id` — Foreign Key referencing `users(id)`.
+- `id` - Primary Key.
+- `title` - Event title (required).
+- `category` - Event category (required).
+- `date` - Event date and time (TIMESTAMPTZ).
+- `location` - Event location.
+- `total_seats` - Total event capacity (greater than zero).
+- `available_seats` - Remaining seats (between zero and total seats).
+- `price` - Ticket price (zero or more, two decimal places).
+- `organizer_id` - Foreign Key referencing `users(id)`.
 
 ### 3. Bookings Table
 
@@ -64,12 +64,12 @@ Stores ticket booking records made by attendees for different events.
 
 **Attributes:**
 
-- `id` — Primary Key.
-- `event_id` — Foreign Key referencing `events(id)`.
-- `attendee_id` — Foreign Key referencing `users(id)`.
-- `tickets_booked` — Number of tickets booked (greater than zero).
-- `total_price` — Total booking amount (zero or more).
-- `status` — Booking status (confirmed or cancelled).
+- `id` - Primary Key.
+- `event_id` - Foreign Key referencing `events(id)`.
+- `attendee_id` - Foreign Key referencing `users(id)`.
+- `tickets_booked` - Number of tickets booked (greater than zero).
+- `total_price` - Total booking amount (zero or more).
+- `status` - Booking status (confirmed or cancelled).
 
 ---
 
@@ -98,7 +98,7 @@ The diagram contains all three tables, their primary keys, foreign keys, data ty
 
 All four PostgreSQL queries are included in `queries.sql` in the required order.
 
-### Query 1: INNER JOIN — Booking History
+### Query 1: INNER JOIN - Booking History
 
 **Requirement:**
 
@@ -112,7 +112,7 @@ INNER JOIN retrieves the corresponding attendee and event details for every book
 
 Cancelled bookings are also included because there is no status filter. The results are sorted by booking ID in ascending order.
 
-### Query 2: NOT EXISTS — Events with No Booking History
+### Query 2: NOT EXISTS - Events with No Booking History
 
 **Requirement:**
 
@@ -128,7 +128,7 @@ Only events without any booking records are returned. Events with only cancelled
 
 The results are sorted by event ID.
 
-### Query 3: WHERE — Available Tech Events
+### Query 3: WHERE - Available Tech Events
 
 **Requirement:**
 
@@ -146,7 +146,7 @@ The cutoff is inclusive, meaning an event starting exactly at the specified time
 
 The results are sorted by event date and then event ID.
 
-### Query 4: GROUP BY and HAVING — Ticket Sales and Revenue
+### Query 4: GROUP BY and HAVING - Ticket Sales and Revenue
 
 **Requirement:**
 
@@ -219,7 +219,7 @@ Through primary keys, foreign keys, constraints, and four practical SQL queries,
 
 ---
 
-**Assignment:** B8A3 — EventHive PostgreSQL Database Assignment
+**Assignment:** B8A3 - EventHive PostgreSQL Database Assignment
 
 **Author:** Md. Sybeen Abrar Prohor
 
